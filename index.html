@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة لحبيبي ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffb3c6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* شاشة قفل كلمة السر */
+        #lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffe5ec;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.5s ease;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .lock-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 75, 110, 0.2);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .lock-card h2 {
+            color: #ff4b6e;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .lock-card p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .lock-card input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffb3c6;
+            border-radius: 10px;
+            outline: none;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .lock-card input:focus {
+            border-color: #ff4b6e;
+        }
+
+        .lock-card button {
+            background: #ff4b6e;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .lock-card button:hover {
+            background: #ff0a43;
+            transform: translateY(-2px);
+        }
+
+        /* شاشة التحميل الدائرية */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffe5ec;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .loader {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #ff4b6e;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #ff4b6e;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        #big-love-transition {
+            display: none;
+            font-size: 5rem;
+            color: #ff4b6e;
+            animation: pulse 1s infinite alternate;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); }
+        }
+
+        /* محتوى الموقع الأساسي */
+        #main-content {
+            display: none;
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .header-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .from-text {
+            font-size: 1.5rem;
+            color: #ff4b6e;
+            font-weight: bold;
+        }
+
+        /* صورتك الشخصية */
+        .my-photo-container {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #fff;
+            box-shadow: 0 8px 20px rgba(255, 75, 110, 0.3);
+        }
+
+        .my-photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* رسالة القلب الكبير */
+        .big-heart-message {
+            background: #ff4b6e;
+            color: white;
+            padding: 40px 30px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            margin: 40px auto;
+            max-width: 600px;
+            box-shadow: 0 15px 30px rgba(255, 75, 110, 0.4);
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .big-heart-message p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        /* معرض الصور الأربعة */
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .photo-card p {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        /* قسم البالونات */
+        .balloons-section {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .balloons-section h3 {
+            color: #ff4b6e;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .balloons-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            min-height: 150px;
+            align-items: center;
+        }
+
+        .balloon {
+            width: 60px;
+            height: 75px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s, opacity 0.2s;
+            box-shadow: inset -5px -10px 20px rgba(0,0,0,0.1), 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 27px;
+            width: 0;
+            height: 0;
+            border-left: 3px solid transparent;
+            border-right: 3px solid transparent;
+        }
+
+        /* ألوان البالونات الستة */
+        .balloon.red { background-color: #ff4b5c; }
+        .balloon.red::after { border-bottom: 8px solid #ff4b5c; }
+
+        .balloon.green { background-color: #51e2a8; }
+        .balloon.green::after { border-bottom: 8px solid #51e2a8; }
+
+        .balloon.blue { background-color: #4b9fff; }
+        .balloon.blue::after { border-bottom: 8px solid #4b9fff; }
+
+        .balloon.yellow { background-color: #ffd15c; }
+        .balloon.yellow::after { border-bottom: 8px solid #ffd15c; }
+
+        .balloon.pink { background-color: #ff7ebb; }
+        .balloon.pink::after { border-bottom: 8px solid #ff7ebb; }
+
+        .balloon.orange { background-color: #ff914d; }
+        .balloon.orange::after { border-bottom: 8px solid #ff914d; }
+
+        .balloon:hover {
+            transform: scale(1.15) translateY(-5px);
+        }
+
+        /* نافذة الكلمة الكبيرة للبالونة */
+        #balloon-word-pop {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #ff2a55;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            z-index: 500;
+            animation: popInAndOut 1.5s forwards;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 40px;
+            border-radius: 20px;
+            border: 3px solid #ff4b6e;
+        }
+
+        @keyframes popInAndOut {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            30% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            70% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+        }
+
+        #joke-msg {
+            display: none;
+            font-size: 1.2rem;
+            color: #ff4b6e;
+            font-weight: bold;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* عجلة الحظ */
+        .wheel-section {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            margin-bottom: 20px;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 8px solid #ff4b6e;
+            position: relative;
+            overflow: hidden;
+            transition: transform 3s cubic-bezier(0.1, 0.8, 0.1, 1);
+            background: conic-gradient(
+                #ffb3c6 0deg 60deg,
+                #ffa5ab 60deg 120deg,
+                #ff85a1 120deg 180deg,
+                #ffb3c6 180deg 240deg,
+                #ffa5ab 240deg 300deg,
+                #ff85a1 300deg 360deg
+            );
+        }
+
+        .wheel-marker {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 25px solid #ff2a55;
+            z-index: 10;
+        }
+
+        .wheel-text {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .wheel-slice-text {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            transform-origin: bottom right;
+            bottom: 50%;
+            right: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* تدوير نصوص العجلة */
+        .slice1 { transform: rotate(30deg) translate(20px, 20px); }
+        .slice2 { transform: rotate(90deg) translate(20px, 20px); }
+        .slice3 { transform: rotate(150deg) translate(20px, 20px); }
+        .slice4 { transform: rotate(210deg) translate(20px, 20px); }
+        .slice5 { transform: rotate(270deg) translate(20px, 20px); }
+        .slice6 { transform: rotate(330deg) translate(20px, 20px); }
+
+        .spin-btn {
+            background: #ff4b6e;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(255, 75, 110, 0.3);
+            transition: 0.2s;
+        }
+
+        .spin-btn:hover {
+            background: #ff2a55;
+            transform: scale(1.05);
+        }
+
+        #wheel-result-msg {
+            display: none;
+            font-size: 1.2rem;
+            color: #ff4b6e;
+            font-weight: bold;
+            margin-top: 15px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* ظرف الرسالة */
+        .envelope-section {
+            margin: 50px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            width: 150px;
+            height: 100px;
+            background-color: #ff85a1;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .envelope-wrapper::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 75px solid transparent;
+            border-right: 75px solid transparent;
+            border-bottom: 50px solid #ff85a1;
+            transition: 0.3s;
+            transform-origin: bottom;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-5px);
+        }
+
+        .envelope-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: #ff2a55;
+            z-index: 2;
+        }
+
+        /* نافذة الرسالة المنبثقة من الظرف */
+        #envelope-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            border: 4px solid #ff4b6e;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: zoomIn 0.3s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #444;
+            white-space: pre-line;
+            font-weight: bold;
+        }
+
+        .close-modal-btn {
+            background: #ff4b6e;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        #go-to-sleep-text {
+            display: none;
+            font-size: 1.3rem;
+            color: #ff4b6e;
+            font-weight: bold;
+            margin-top: 30px;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* تغطية الشاشة بالقلوب عند النهاية */
+        #end-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 229, 236, 0.95);
+            z-index: 1200;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .end-title {
+            font-size: 4rem;
+            color: #ff2a55;
+            font-weight: 900;
+            z-index: 10;
+            text-shadow: 2px 2px 10px rgba(255,255,255,0.8);
+            animation: heartbeat 1s infinite alternate;
+        }
+
+        @keyframes heartbeat {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 2.5rem;
+            color: #ff4b6e;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) scale(0); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.9; }
+            100% { transform: translateY(110vh) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. شاشة القفل وكلمة السر -->
+    <div id="lock-screen">
+        <div class="lock-card">
+            <h2>صباحو يا حلو ☀️🌸</h2>
+            <p>بدي تكتب كلمة متكونة من أربعة أحرف في وسطها حرف "ح" 😉👇</p>
+            <input type="text" id="password-input" placeholder="اكتب الكلمة السرية هنا...">
+            <button onclick="checkPassword()">دخول ✨</button>
+        </div>
+    </div>
+
+    <!-- 2. شاشة التحميل الدائرية والاعتراف -->
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <div class="loading-text" id="loading-msg">
+            بدي قلك ياها كل يوم وقت تفيق لانو هشي الوحيد لي عم حسو انا يا حبيبي 💕🥰
+        </div>
+        <div id="big-love-transition">
+            <span>❤️</span>
+            <span style="font-size: 3rem; font-weight: 900; margin-top: 10px;">بَحِبَّكْ</span>
+        </div>
+    </div>
+
+    <!-- 3. محتوى الموقع الأساسي -->
+    <div id="main-content">
+        
+        <!-- الترويسة وبداية الرسالة وصورتك -->
+        <div class="header-section">
+            <div class="from-text">مِـنْ: حبيبتك الصغنونةةةة 🙊❤️ .....</div>
+            <!-- صورتك الشخصية -->
+            <div class="my-photo-container">
+                <img src="your-photo.jpg" alt="صورتي الحلوة 🌸">
+            </div>
+        </div>
+
+        <!-- رسالة القلب الكبير -->
+        <div class="big-heart-message">
+            <p>
+                صباحوو يا روحي ☀️ صباح النور والسرور ✨ صباح الحب والفررح 🥰 صباح الراحة وصباح أنا 🙋‍♀️❤️
+                <br><br>
+                بدي قلك اني اشتقتلك قد الأرض وسماااا وبحار ومحيطات 🌊 واتساع الجزائر وسوريا وتركيا وإسبانيا وروسيا وكندا وكل دول العالم مع بعض! حتى الجزر! 🗺️❤️ اشتقتلك قد الفضاء لي فيه مجرات وكواكب وشمس 🪐 وانت يعني قمر 🌙 لا تواخذني بس هيك.. 😍
+                <br><br>
+                انا بدي اراضيك شلون اراضيك يا حلوة ها خبرني؟ شو شاوي كرمال عيونك الغاليين 👀❤️ معقول هلكلام ما اثر فيك؟ اي ضحاك خلص ضحاك ابتسم.. 😊 ابتسم هلي دنيا تبتسم ولاك انا حبيبتك الصغيرة عمري لسا 20 تخيل قديه لساتني صغيرة! 🥺❤️ لا تحسب هالعام اصلا سالني ليش؟ لانو ما حسيت لهلعام ابدا مر بسرعة لانك موجود 🙈
+                <br><br>
+                خلص لا تزعل مني هي رسالة اعتذار رسمي من حبيبتك 📜❤️ بدي تبتسم وتنبسط انت هلق بشغل بعرف مارح تفتحو قبل ما تروح 💼 بدي اعطيك بوسة قد الارض مراضاة 😘💋 خلص فردها ليش عم نصعب الامور انت بتحبني وانا بحبك اي خلص! 😍❤️
+            </p>
+        </div>
+
+        <!-- معرض الصور الأربعة -->
+        <div class="photos-grid">
+            <!-- الصورة الأولى -->
+            <div class="photo-card">
+                <img src="photo1.jpg" alt="ذكريات حلوة 1">
+                <p>لو فيني حط كل الحنان موجود بقلبي عندك واعطيك ياه كلو بس رح يجي اليوم هداك باذن الله 🤲❤️🌸</p>
+            </div>
+            <!-- الصورة الثانية -->
+            <div class="photo-card">
+                <img src="photo2.jpg" alt="ذكريات حلوة 2">
+                <p>لو فيني حط كل اوجاع دنيا بقلبي لك لو فيني عصب بدالك بعصب 🥺🩹❤️</p>
+            </div>
+            <!-- الصورة الثالثة -->
+            <div class="photo-card">
+                <img src="photo3.jpg" alt="ذكريات حلوة 3">
+                <p>أنتَ روحي وحياتي وكل دنيتي 🥺🌍❤️</p>
+            </div>
+            <!-- الصورة الرابعة (إضافية لتكملة التنسيق الجمالي) -->
+            <div class="photo-card">
+                <img src="photo4.jpg" alt="ذكريات حلوة 4">
+                <p>كل دقة بقلبي بتنادي باسمك يا أغلى ما أملك 🥁💖</p>
+            </div>
+        </div>
+
+        <!-- قسم البالونات الملونة الستة -->
+        <div class="balloons-section">
+            <h3>🎈 اكبس بهالاصابيع اكبسسس 🎈</h3>
+            <div class="balloons-container">
+                <div class="balloon red" onclick="popBalloon(this, 'أنت روحي ❤️')"></div>
+                <div class="balloon green" onclick="popBalloon(this, 'وعيوني 👀💙')"></div>
+                <div class="balloon blue" onclick="popBalloon(this, 'وحبيبي 🥰💞')"></div>
+                <div class="balloon yellow" onclick="popBalloon(this, 'وزوجي مستقبلي 💍🤵‍♂️')"></div>
+                <div class="balloon pink" onclick="popBalloon(this, 'وطفل قلبي 👶💖')"></div>
+                <div class="balloon orange" onclick="popBalloon(this, 'وشعراتي 💇‍♀️😂')"></div>
+            </div>
+            <!-- نص المزحة الذي يظهر بعد انتهاء البالونات -->
+            <div id="joke-msg">
+                بمزح يا بغل 🐴😂 انت الهوااااا لي بستنشقو بس انا يعني💨❤️💋
+            </div>
+        </div>
+
+        <!-- عجلة الحظ السداسية -->
+        <div class="wheel-section">
+            <div class="wheel-container">
+                <div class="wheel-marker"></div>
+                <div class="wheel" id="lucky-wheel">
+                    <div class="wheel-text">
+                        <div class="wheel-slice-text slice1">بحبك ❤️</div>
+                        <div class="wheel-slice-text slice2">بحبك 😘</div>
+                        <div class="wheel-slice-text slice3">بحبك 😍</div>
+                        <div class="wheel-slice-text slice4">بحبك 💕</div>
+                        <div class="wheel-slice-text slice5">بحبك 💖</div>
+                        <div class="wheel-slice-text slice6">بحبك 💘</div>
+                    </div>
+                </div>
+            </div>
+            <button class="spin-btn" onclick="spinWheel()">دَوّر العجلة 🎡</button>
+            <div id="wheel-result-msg">شفت؟ كل الطرق تؤدي لحبك! 😉🛣️❤️</div>
+        </div>
+
+        <!-- ظرف الرسالة الرومانسية -->
+        <div class="envelope-section">
+            <h3 style="color: #ff4b6e; margin-bottom: 15px;">اضغط على الظرف لفتح رسالتي الأخيرة لك 💌</h3>
+            <div class="envelope-wrapper" onclick="openEnvelope()">
+                <div class="envelope-heart">❤️</div>
+            </div>
+            <div id="go-to-sleep-text">
+                أنا هلق بدي ارجع نام بلكي ارجع اشوفك بالمنام 😴✨🌙
+            </div>
+        </div>
+
+    </div>
+
+    <!-- نافذة الكلمة المنبثقة من البالون -->
+    <div id="balloon-word-pop"></div>
+
+    <!-- نافذة الرسالة الرومانسية المنبثقة (Modal) -->
+    <div id="envelope-modal">
+        <div class="modal-content">
+            <div class="modal-text">
+                يا اجمل اقداري 😍 ايظلم ليلي وانت قمري؟ 🌌 اتنطفئ حياتي وانت شمسي؟ ☀️ ايميل كتفي وانت سندي؟ ا اسقط وانت منقذي؟ اا اخاف وانا جنبك؟ 🥺❤️
+                
+                ولقد رأيتك في منامي ليلة
+                فنسيت ماقد كان من أحزاني 🥺
+                وحسبت نومي في حضورك يقضه
+                حتى أفقت على فراقي الثاني 💔
+                لو كنت أعلم أن الحلم يجمعنا
+                لأغمضت طول الدهر أجفاني 👁️❤️
+            </div>
+            <button class="close-modal-btn" onclick="closeEnvelope()">أغلق وأريد إنهاء المفاجأة 🚪❤️</button>
+        </div>
+    </div>
+
+    <!-- الشاشة النهائية والقلوب المتساقطة -->
+    <div id="end-screen">
+        <div class="end-title">النهاية ❤️</div>
+    </div>
+
+    <!-- المؤثرات البرمجية JavaScript -->
+    <script>
+        // التحقق من كلمة السر (بحبك)
+        function checkPassword() {
+            const input = document.getElementById('password-input').value.trim();
+            if (input === 'بحبك') {
+                // إخفاء شاشة القفل وإظهار صفحة التحميل والاعتراف
+                document.getElementById('lock-screen').style.display = 'none';
+                const loadingScreen = document.getElementById('loading-screen');
+                loadingScreen.style.display = 'flex';
+
+                // بعد 4 ثواني، نظهر كلمة "بحبك" الكبيرة
+                setTimeout(() => {
+                    document.getElementById('loading-msg').style.display = 'none';
+                    document.querySelector('.loader').style.display = 'none';
+                    document.getElementById('big-love-transition').style.display = 'flex';
+                }, 4000);
+
+                // بعد 7 ثواني كاملة، ندخل إلى الموقع الرئيسي
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                }, 7000);
+
+            } else {
+                alert('امممم الجواب خطأ! فكر منيح.. كلمة من 4 أحرف بالنص حرف (ح) لتعبر عن يلي بقلبك لي؟ 😉');
+            }
+        }
+
+        // تفجير البالونات وعرض الكلمات
+        let poppedCount = 0;
+        function popBalloon(element, word) {
+            element.style.opacity = '0';
+            element.style.pointerEvents = 'none';
+
+            // إظهار الكلمة الكبيرة
+            const popDiv = document.getElementById('balloon-word-pop');
+            popDiv.innerText = word;
+            popDiv.style.display = 'block';
+
+            // إخفاء الكلمة بعد ثانية ونصف
+            setTimeout(() => {
+                popDiv.style.display = 'none';
+            }, 1500);
+
+            poppedCount++;
+            // إذا فرقع كل البالونات الستة
+            if (poppedCount === 6) {
+                setTimeout(() => {
+                    document.getElementById('joke-msg').style.display = 'block';
+                }, 1600);
+            }
+        }
+
+        // تدوير عجلة الحظ
+        let isSpinning = false;
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+
+            const wheel = document.getElementById('lucky-wheel');
+            // تدوير العجلة دورة عشوائية متعددة لتبدو حقيقية
+            const randomDegree = Math.floor(Math.random() * 360) + 1440; // 4 دورات على الأقل
+            wheel.style.transform = `rotate(${randomDegree}deg)`;
+
+            setTimeout(() => {
+                document.getElementById('wheel-result-msg').style.display = 'block';
+                isSpinning = false;
+            }, 3000); // يتطابق مع مدة انتقال الـ CSS (3s)
+        }
+
+        // فتح الظرف
+        function openEnvelope() {
+            document.getElementById('envelope-modal').style.display = 'flex';
+        }
+
+        // إغلاق الظرف وتفعيل شاشة النهاية بالقلوب المتساقطة
+        function closeEnvelope() {
+            document.getElementById('envelope-modal').style.display = 'none';
+            document.getElementById('go-to-sleep-text').style.display = 'block';
+            
+            // الانتظار قليلاً ثم إظهار شاشة النهاية
+            setTimeout(() => {
+                triggerEndScreen();
+            }, 3000);
+        }
+
+        // إطلاق القلوب المتساقطة وشاشة النهاية
+        function triggerEndScreen() {
+            const endScreen = document.getElementById('end-screen');
+            endScreen.style.display = 'flex';
+
+            // توليد القلوب بشكل مستمر
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('falling-heart');
+                heart.innerText = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's'; // بين 2 إلى 5 ثواني
+                heart.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+                endScreen.appendChild(heart);
+
+                // حذف القلب بعد انتهاء حركته لتجنب بطء الصفحة
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }, 150);
+        }
+    </script>
+</body>
+</html>
